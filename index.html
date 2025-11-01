@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry My Jiya Jaan 💖</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffb6c1, #c79af7);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: "Poppins", sans-serif;
+    color: #fff;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  /* Typing Animation */
+  .typing {
+    width: 22ch;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 3px solid #fff;
+    animation: typing 3s steps(22), blink 0.5s step-end infinite alternate;
+    font-size: 1.5em;
+    margin-bottom: 20px;
+  }
+
+  @keyframes typing {
+    from { width: 0; }
+    to { width: 22ch; }
+  }
+  @keyframes blink {
+    50% { border-color: transparent; }
+  }
+
+  h1 {
+    font-size: 2.5em;
+    animation: pulse 2s infinite;
+  }
+
+  h2 {
+    font-size: 1.8em;
+    margin-top: 20px;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+  }
+
+  .button-group {
+    margin-top: 30px;
+    display: flex;
+    gap: 20px;
+  }
+
+  button {
+    background: #fff;
+    color: #c45cf3;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+  }
+
+  button:hover {
+    background: #f1e3ff;
+    transform: scale(1.1);
+  }
+
+  .butterfly {
+    position: absolute;
+    font-size: 1.8em;
+    animation: fly 10s infinite linear;
+    opacity: 0.9;
+  }
+
+  @keyframes fly {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(60px, -80px) rotate(15deg); }
+    100% { transform: translate(0, 0) rotate(0deg); }
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  #finalMessage {
+    margin-top: 25px;
+    font-size: 1.5em;
+    animation: fadeIn 2s forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  audio {
+    margin-top: 25px;
+  }
+</style>
+</head>
+<body>
+  <div class="typing">I'm really sorry, Jiya 💖</div>
+  <h1>Will you forgive me, Jiya Jaan? 💞</h1>
+  <h2>Do you love me, Jiya? 🦋🌸</h2>
+
+  <div class="button-group">
+    <button id="yesBtn">Yes 💕</button>
+    <button id="noBtn">No 😢</button>
+  </div>
+
+  <div id="finalMessage" class="hidden">Yay! I love you too, my Jiya! 🦋🌸</div>
+
+  <!-- Butterflies -->
+  <div class="butterfly" style="top: 45%; left: 45%; animation-delay: 0s;">🦋</div>
+  <div class="butterfly" style="top: 50%; left: 55%; animation-delay: 1s;">🦋</div>
+  <div class="butterfly" style="top: 55%; left: 48%; animation-delay: 2s;">🦋</div>
+  <div class="butterfly" style="top: 40%; left: 50%; animation-delay: 3s;">🦋</div>
+
+  <!-- Background Music -->
+  <audio controls autoplay loop>
+    <source src="your-romantic-song.mp3" type="audio/mp3">
+    Your browser does not support the audio tag.
+  </audio>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const finalMessage = document.getElementById('finalMessage');
+
+    yesBtn.addEventListener('click', () => {
+      finalMessage.classList.remove('hidden');
+      noBtn.classList.add('hidden');
+      yesBtn.textContent = 'Aww 💖';
+    });
+
+    noBtn.addEventListener('mouseover', () => {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 100);
+      noBtn.style.position = 'absolute';
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+    });
+  </script>
+</body>
+</html>
